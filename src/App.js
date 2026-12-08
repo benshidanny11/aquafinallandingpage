@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect } from 'react';
+import { Footer, Nav } from './components/common';
+import Landing from './pages/Landing';
+import Privacy from './pages/Privacy';
+import { scrollToHash, usePathname } from './router';
 
-function App() {
+const normalise = (p) => (p.length > 1 ? p.replace(/\/+$/, '') : p).toLowerCase();
+
+export default function App() {
+  const path = normalise(usePathname());
+  const isPrivacy = path === '/privacy' || path === '/privacy-policy';
+
+  // Honour deep links such as /#worlds or /privacy#ads on first load.
+  useEffect(() => {
+    if (window.location.hash) scrollToHash(window.location.hash, 'auto');
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <a href="#content" className="skip-link">
+        Skip to content
+      </a>
+      <Nav />
+      <div id="content">{isPrivacy ? <Privacy /> : <Landing />}</div>
+      <Footer />
+    </>
   );
 }
-
-export default App;
