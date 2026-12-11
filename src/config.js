@@ -8,7 +8,7 @@ const config = {
   // TODO: your legal name or studio name, as shown on your store listing.
   developerName: 'The Aquafinal Team',
   // TODO: a monitored inbox for privacy requests.
-  contactEmail: 'privacy@example.com',
+  contactEmail: 'kamogmes@gmail.com',
 
   // TODO: replace with the live Google Play listing URL.
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.kamogmes.aquafinal',
